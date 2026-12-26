@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Test Case Generator</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+:root{--deep:#3b1d9e;--main:#5b3fd9;--soft:#ede9fe;--bg:#f5f3ff;--ink:#1e1b4b;--muted:#4b4b6b}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Segoe UI',Tahoma,sans-serif;color:var(--ink);background:#fff}
+a{text-decoration:none}
+
+/* NAVBAR */
+.nav{background:var(--deep);color:#fff;padding:18px 60px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:50}
+.brand{display:flex;align-items:center;gap:14px}
+.brand i{font-size:38px}
+.brand h1{font-size:22px;font-weight:600;line-height:1.2}
+.brand small{font-size:13px;opacity:.85}
+.links{display:flex;align-items:center;gap:34px}
+.links a{color:#fff;font-size:16px;padding:6px 0;border-bottom:2px solid transparent}
+.links a.active{border-color:#fff}
+.links a.reg{background:var(--main);padding:12px 28px;border-radius:30px;border:0}
+.links a.reg:hover{background:#6d52e8}
+
+/* HERO */
+.hero{background:linear-gradient(135deg,#f8f7ff,var(--soft));padding:70px 60px;display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center;min-height:560px}
+.badge{display:inline-flex;gap:8px;align-items:center;background:#e4defc;color:var(--main);padding:7px 16px;border-radius:20px;font-size:14px;font-weight:600;margin-bottom:22px}
+.hero h2{font-size:56px;line-height:1.15;font-weight:800}
+.hero h2 span{color:var(--main)}
+.hero p{font-size:19px;line-height:1.7;color:var(--muted);margin:24px 0 34px;max-width:520px}
+.btns{display:flex;gap:18px;flex-wrap:wrap}
+.btn{padding:16px 34px;border-radius:10px;font-size:17px;font-weight:600;display:inline-flex;align-items:center;gap:10px;transition:.2s}
+.btn-p{background:var(--main);color:#fff}
+.btn-p:hover{background:var(--deep);transform:translateY(-2px)}
+.btn-o{border:2px solid var(--main);color:var(--main);background:transparent}
+.btn-o:hover{background:var(--main);color:#fff}
+
+/* ILLUSTRATION */
+.art{display:flex;align-items:center;justify-content:center;gap:18px}
+.files{display:flex;flex-direction:column;gap:18px}
+.frow{display:flex;align-items:center;gap:12px;color:var(--main);font-size:20px}
+.file{width:76px;height:76px;background:#fff;border-radius:14px;box-shadow:0 6px 18px rgba(91,63,217,.18);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;font-size:12px;font-weight:700}
+.file i{font-size:26px}
+.f1 i,.f1 b{color:#ef4444}.f2 i,.f2 b{color:#2563eb}.f3 i,.f3 b{color:#475569}
+.center{display:flex;flex-direction:column;align-items:center;gap:6px}
+.brain{width:84px;height:84px;border-radius:50%;background:var(--main);color:#fff;display:flex;align-items:center;justify-content:center;font-size:40px;box-shadow:0 8px 24px rgba(91,63,217,.4)}
+.robot{width:190px;height:auto;display:block}
+.tc{width:215px;background:#fff;border-radius:12px;box-shadow:0 10px 30px rgba(91,63,217,.2);overflow:hidden;flex-shrink:0}
+.tc h4{background:var(--main);color:#fff;font-size:15px;padding:12px 16px}
+.tc ul{list-style:none;padding:14px 16px}
+.tc li{display:flex;align-items:center;gap:10px;font-size:14px;margin-bottom:14px}
+.tc li:last-child{margin-bottom:0}
+.tc li i{color:var(--main);font-size:18px}
+
+/* FEATURES STRIP */
+.features{padding:50px 60px;display:grid;grid-template-columns:repeat(4,1fr);gap:20px;border-top:1px solid #eee}
+.feat{display:flex;gap:16px;align-items:flex-start;padding:0 14px;border-right:1px solid #eee}
+.feat:last-child{border:0}
+.ico{flex:0 0 58px;height:58px;border-radius:50%;background:var(--soft);color:var(--main);display:flex;align-items:center;justify-content:center;font-size:22px}
+.feat h3{font-size:18px;margin-bottom:6px}
+.feat p{font-size:14px;color:var(--muted);line-height:1.5}
+
+footer{background:var(--deep);color:#fff;text-align:center;padding:24px;font-size:13px}
+
+@media(max-width:900px){
+ .nav{padding:14px 20px;flex-direction:column;gap:12px}
+ .links{gap:16px;flex-wrap:wrap;justify-content:center}
+ .hero{grid-template-columns:1fr;padding:40px 20px}
+ .hero h2{font-size:38px}
+ .art{flex-wrap:wrap}
+ .features{grid-template-columns:1fr 1fr;padding:40px 20px}
+ .feat{border:0}
+}
+@media(max-width:520px){.features{grid-template-columns:1fr}.tc{width:100%;max-width:260px}}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="brand">
+    <i class="fas fa-brain"></i>
+    <div><h1>AI Test Case Generator</h1><small>Smarter Testing &bull; Better Software</small></div>
+  </div>
+  <div class="links">
+    <a href="/" class="active">Home</a>
+    <a href="#features">Features</a>
+    <a href="/login">Login</a>
+    <a href="/register" class="reg">Register</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <div>
+    <div class="badge"><i class="fas fa-wand-magic-sparkles"></i> AI-Powered</div>
+    <h2>AI Based Intelligent <span>Test Case Generator</span></h2>
+    <p>Upload your software requirements and let AI generate accurate and comprehensive test cases. Save time, reduce effort and improve software quality.</p>
+    <div class="btns">
+      <a href="/register" class="btn btn-p"><i class="fas fa-cloud-arrow-up"></i> Get Started</a>
+      <a href="#features" class="btn btn-o">Learn More</a>
+    </div>
+  </div>
+
+  <div class="art" aria-hidden="true">
+    <div class="files">
+      <div class="frow"><div class="file f1"><i class="fas fa-file-lines"></i><b>PDF</b></div><i class="fas fa-arrow-right"></i></div>
+      <div class="frow"><div class="file f2"><i class="fas fa-file-word"></i><b>DOCX</b></div><i class="fas fa-arrow-right"></i></div>
+      <div class="frow"><div class="file f3"><i class="fas fa-file-alt"></i><b>TXT</b></div><i class="fas fa-arrow-right"></i></div>
+    </div>
+    <div class="center">
+      <div class="brain"><i class="fas fa-brain"></i></div>
+      <svg class="robot" viewBox="0 0 200 230" xmlns="http://www.w3.org/2000/svg">
+        <ellipse cx="100" cy="215" rx="90" ry="12" fill="#ddd6fe"/>
+        <rect x="55" y="105" width="90" height="85" rx="26" fill="#fff" stroke="#e4defc" stroke-width="2"/>
+        <rect x="25" y="10" width="150" height="100" rx="48" fill="#fff" stroke="#e4defc" stroke-width="2"/>
+        <rect x="45" y="28" width="110" height="62" rx="31" fill="#1e1b4b"/>
+        <path d="M72 52q8-10 16 0M112 52q8-10 16 0" stroke="#a5f3fc" stroke-width="5" fill="none" stroke-linecap="round"/>
+        <path d="M88 70q12 9 24 0" stroke="#a5f3fc" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <rect x="14" y="40" width="12" height="36" rx="6" fill="#5b3fd9"/>
+        <rect x="174" y="40" width="12" height="36" rx="6" fill="#5b3fd9"/>
+        <polygon points="45,200 155,200 148,150 52,150" fill="#2b2570"/>
+        <circle cx="100" cy="175" r="8" fill="#c4b5fd"/>
+      </svg>
+    </div>
+    <div class="tc">
+      <h4>Generated Test Cases</h4>
+      <ul>
+        <li><i class="fas fa-circle-check"></i> Test Scenario</li>
+        <li><i class="fas fa-circle-check"></i> Test Steps</li>
+        <li><i class="fas fa-circle-check"></i> Expected Result</li>
+        <li><i class="fas fa-circle-check"></i> Priority</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="features" id="features">
+  <div class="feat"><div class="ico"><i class="fas fa-bolt"></i></div><div><h3>Fast &amp; Efficient</h3><p>Generate test cases in seconds with AI.</p></div></div>
+  <div class="feat"><div class="ico"><i class="fas fa-bullseye"></i></div><div><h3>Accurate Results</h3><p>Get relevant and detailed test cases.</p></div></div>
+  <div class="feat"><div class="ico"><i class="fas fa-shield-halved"></i></div><div><h3>Supports Multiple Formats</h3><p>Upload PDF, DOCX or TXT files.</p></div></div>
+  <div class="feat"><div class="ico"><i class="fas fa-gear"></i></div><div><h3>Easy to Use</h3><p>Simple steps, powerful results.</p></div></div>
+</section>
+
+<footer>&copy; 2026 AI Test Case Generator. All rights reserved.</footer>
+
+</body>
+</html>
